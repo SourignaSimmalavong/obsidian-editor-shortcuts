@@ -628,6 +628,7 @@ export const expandSelectionToQuotesOrBrackets = (editor: Editor) => {
   editor.setSelections([...selections, newSelection]);
 };
 
+let lastCaretIsDown = true;
 const insertCursor = (editor: Editor, lineOffset: number) => {
   const selections = editor.listSelections();
   const newSelections = [];
@@ -651,12 +652,34 @@ const insertCursor = (editor: Editor, lineOffset: number) => {
       },
     });
   }
-  editor.setSelections([...editor.listSelections(), ...newSelections]);
+  lastCaretIsDown = lineOffset > 0;
+  const filteredSelections = [
+    ...new Set([...editor.listSelections(), ...newSelections]),
+  ];
+  filteredSelections.sort((a, b) => {
+    const ah = a.head ?? a.anchor;
+    const bh = b.head ?? b.anchor;
+
+    if (ah.line !== bh.line) {
+      return ah.line - bh.line; // sort vertically first
+    }
+    return ah.ch - bh.ch; // then horizontally
+  });
+  editor.setSelections([...filteredSelections]);
 };
 
 export const insertCursorAbove = (editor: Editor) => insertCursor(editor, -1);
 
 export const insertCursorBelow = (editor: Editor) => insertCursor(editor, 1);
+
+export const resetCursor = (editor: Editor) => {
+  const selections = editor.listSelections();
+  if (lastCaretIsDown) {
+    editor.setSelections([selections[selections.length - 1]]);
+  } else {
+    editor.setSelections([selections[0]]);
+  }
+};
 
 export const goToHeading = (
   app: App,

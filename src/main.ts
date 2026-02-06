@@ -24,6 +24,7 @@ import {
   transformCase,
   insertCursorAbove,
   insertCursorBelow,
+  resetCursor,
   moveWord,
 } from './actions';
 import {
@@ -389,6 +390,23 @@ export default class CodeEditorShortcuts extends Plugin {
       id: 'insertCursorBelow',
       name: 'Insert cursor below',
       editorCallback: (editor) => insertCursorBelow(editor),
+    });
+
+    this.addCommand({
+      id: 'resetCursor',
+      name: 'Reset multiple cursors',
+      hotkeys: [
+        // For some reason, escape doesn't work.
+        // {
+        //   modifiers: [],
+        //   key: 'Escape'
+        // }
+        {
+          modifiers: ['Mod', 'Alt'],
+          key: 'D',
+        },
+      ],
+      editorCallback: (editor) => resetCursor(editor),
     });
 
     this.addCommand({

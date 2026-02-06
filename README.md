@@ -44,6 +44,7 @@ This [Obsidian](https://obsidian.md) plugin adds keyboard shortcuts (hotkeys) co
 | Expand selection to quotes or brackets           | Not set                    |
 | Insert cursor above                              | Not set                    |
 | Insert cursor below                              | Not set                    |
+| Reset cursor                                     | `Ctrl` + `Alt` + `D`       |
 | Go to next heading                               | Not set                    |
 | Go to previous heading                           | Not set                    |
 | Toggle line numbers                              | Not set                    |
